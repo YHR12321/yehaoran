@@ -4,9 +4,9 @@
  * 文件名称：index.html
  * 作    者：叶浩然
  * 学    号：24002120407
- * 建立时间：2026-11-19
+ * 建立时间：2026-12-01
  * 大模型：Trae
- * 功能名称：个人作业唯一首页（侧边栏 course-list + 模块卡片 module-card + 页脚 footer-links 三处入口）
+ * 功能名称：个人作业唯一首页（顶部栏 + 标题数据区 + 深色信息面板 + 左目录右卡片）
  * =========================================================
 -->
 <html lang="zh-CN">
@@ -14,8 +14,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>叶浩然的作业首页 · 高级网页设计</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23667eea'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>Y</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231e3a2f'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f6efe3' font-family='serif'>Y</text></svg>">
     <style>
+        /* ===================== 变量 ===================== */
+        :root {
+            --yhr_ink: #201d19;
+            --yhr_ink-soft: #5d554c;
+            --yhr_muted: #8a8076;
+            --yhr_sand: #ece2d4;
+            --yhr_surface: #fffcf6;
+            --yhr_line: #e3d9ca;
+            --yhr_green: #1e3a2f;
+            --yhr_green-soft: #2c5344;
+            --yhr_terra: #b65c38;
+            --yhr_olive: #6f7f4f;
+            --yhr_gold: #c79542;
+            --yhr_shadow: 0 18px 40px -24px rgba(58, 44, 30, 0.45);
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -24,216 +40,499 @@
 
         body {
             min-height: 100vh;
-            padding: 28px 16px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
-            color: #333;
+            padding: 34px 20px 44px;
+            color: var(--yhr_ink);
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            background-color: var(--yhr_sand);
+            background-image:
+                radial-gradient(900px 520px at 8% -10%, #fbf4e6 0%, rgba(251, 244, 230, 0) 62%),
+                radial-gradient(760px 500px at 100% 0%, #e6dcc9 0%, rgba(230, 220, 201, 0) 58%),
+                radial-gradient(680px 460px at 50% 110%, #e7dccb 0%, rgba(231, 220, 203, 0) 60%);
+            background-attachment: fixed;
         }
 
-        /* ========== 整体布局：侧边栏 + 主内容 ========== */
-        .yhr_layout {
-            max-width: 1120px;
+        .yhr_page {
+            max-width: 1140px;
             margin: 0 auto;
-            display: flex;
-            gap: 20px;
-            align-items: flex-start;
         }
 
-        /* ========== 侧边栏 ========== */
-        .yhr_sidebar {
-            width: 236px;
-            flex: 0 0 236px;
-            position: sticky;
-            top: 28px;
-            background: rgba(255, 255, 255, 0.96);
-            border-radius: 18px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
-            padding: 22px 16px;
+        /* ===================== 顶部栏 ===================== */
+        .yhr_topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 14px 20px;
+            background: var(--yhr_surface);
+            border: 1px solid var(--yhr_line);
+            border-radius: 16px;
+            box-shadow: var(--yhr_shadow);
         }
 
         .yhr_brand {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 0 6px 18px;
-            border-bottom: 1px solid #eef0f4;
+            gap: 14px;
+            min-width: 0;
         }
 
-        .yhr_avatar {
-            width: 46px;
-            height: 46px;
-            flex: 0 0 46px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: #fff;
-            font-size: 1.2rem;
+        .yhr_logo {
+            width: 44px;
+            height: 44px;
+            flex: 0 0 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: var(--yhr_green);
+            color: #f7efdf;
+            font-family: Georgia, "Songti SC", serif;
+            font-size: 1.25rem;
+            letter-spacing: 1px;
+        }
+
+        .yhr_brand h1 {
+            font-family: Georgia, "Songti SC", "Source Han Serif SC", serif;
+            font-size: 1.16rem;
             font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .yhr_brand p {
+            margin-top: 3px;
+            font-size: 0.72rem;
+            color: var(--yhr_muted);
+            letter-spacing: 0.6px;
+        }
+
+        .yhr_navbtn {
+            flex: none;
+            padding: 9px 20px;
+            border-radius: 999px;
+            border: 1px solid var(--yhr_green);
+            background: var(--yhr_green);
+            color: #f7efdf;
+            font-size: 0.76rem;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .yhr_navbtn:hover {
+            background: var(--yhr_green-soft);
+            transform: translateY(-1px);
+        }
+
+        /* ===================== 主视觉区 ===================== */
+        .yhr_hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+            gap: 26px;
+            margin-top: 18px;
+            padding: 34px 34px 30px;
+            background: var(--yhr_surface);
+            border: 1px solid var(--yhr_line);
+            border-radius: 20px;
+            box-shadow: var(--yhr_shadow);
+        }
+
+        .yhr_hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        .yhr_pill {
+            align-self: flex-start;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: #f1e6d4;
+            border: 1px solid #e2d2b8;
+            color: #8a6a3c;
+            font-size: 0.68rem;
+            letter-spacing: 1.6px;
+        }
+
+        .yhr_hero-title {
+            margin-top: 16px;
+            font-family: Georgia, "Songti SC", "Source Han Serif SC", serif;
+            font-size: 2.15rem;
+            line-height: 1.28;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .yhr_hero-title em {
+            font-style: normal;
+            color: var(--yhr_terra);
+        }
+
+        .yhr_hero-sub {
+            margin-top: 12px;
+            font-size: 0.8rem;
+            color: var(--yhr_ink-soft);
+            letter-spacing: 0.8px;
+        }
+
+        .yhr_hero-desc {
+            margin-top: 8px;
+            font-size: 0.76rem;
+            line-height: 1.9;
+            color: var(--yhr_muted);
+        }
+
+        /* 数据块 */
+        .yhr_stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .yhr_stat {
+            min-width: 104px;
+            padding: 10px 14px;
+            background: #fff;
+            border: 1px solid var(--yhr_line);
+            border-radius: 10px;
+        }
+
+        .yhr_stat b {
+            display: block;
+            font-family: Georgia, "Songti SC", serif;
+            font-size: 1.4rem;
+            line-height: 1.1;
+            color: var(--yhr_terra);
+        }
+
+        .yhr_stat span {
+            display: block;
+            margin-top: 3px;
+            font-size: 0.68rem;
+            color: var(--yhr_muted);
+            letter-spacing: 0.8px;
+        }
+
+        .yhr_stat.yhr_stat-green b { color: var(--yhr_green); }
+        .yhr_stat.yhr_stat-gold b { color: var(--yhr_gold); }
+
+        /* 右侧深色信息面板 */
+        .yhr_panel {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 300px;
+            padding: 20px 22px 18px;
+            border-radius: 16px;
+            background:
+                radial-gradient(420px 240px at 78% 8%, rgba(199, 149, 66, 0.22), transparent 70%),
+                linear-gradient(160deg, #234236 0%, #15291f 100%);
+            color: #f2ead9;
+        }
+
+        .yhr_panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.68rem;
+            letter-spacing: 1.4px;
+            color: rgba(242, 234, 217, 0.78);
+        }
+
+        /* 轨道圆环 */
+        .yhr_orbit {
+            position: relative;
+            align-self: center;
+            width: 132px;
+            height: 132px;
+            margin: 6px 0;
+            border-radius: 50%;
+            border: 1px solid rgba(242, 234, 217, 0.28);
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .yhr_name {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: #222c38;
+        .yhr_orbit::before {
+            content: "";
+            position: absolute;
+            inset: -26px;
+            border-radius: 50%;
+            border: 1px dashed rgba(242, 234, 217, 0.16);
         }
 
-        .yhr_meta {
-            margin-top: 4px;
-            font-size: 0.68rem;
-            color: #7c8b98;
-            letter-spacing: 0.5px;
+        .yhr_orbit::after {
+            content: "";
+            position: absolute;
+            inset: 18px;
+            border-radius: 50%;
+            border: 1px solid rgba(199, 149, 66, 0.45);
         }
 
-        /* 侧边栏课程列表：首页入口之一 */
+        .yhr_orbit span {
+            position: relative;
+            z-index: 1;
+            font-family: Georgia, serif;
+            font-size: 1.32rem;
+            letter-spacing: 2px;
+            color: #fbf3e3;
+        }
+
+        .yhr_panel-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .yhr_panel-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 8px;
+            border-top: 1px solid rgba(242, 234, 217, 0.14);
+            font-size: 0.72rem;
+        }
+
+        .yhr_panel-row span {
+            color: rgba(242, 234, 217, 0.62);
+            letter-spacing: 0.8px;
+        }
+
+        .yhr_panel-row b {
+            font-weight: 500;
+            color: #f6efdf;
+        }
+
+        /* ===================== 目录 + 内容 ===================== */
+        .yhr_body {
+            display: grid;
+            grid-template-columns: 268px minmax(0, 1fr);
+            gap: 20px;
+            margin-top: 18px;
+            align-items: start;
+        }
+
+        /* 左：课堂目录 */
+        .yhr_catalog {
+            position: sticky;
+            top: 20px;
+            padding: 20px 16px 18px;
+            background: var(--yhr_surface);
+            border: 1px solid var(--yhr_line);
+            border-radius: 18px;
+            box-shadow: var(--yhr_shadow);
+        }
+
+        .yhr_catalog h2 {
+            padding: 0 6px 12px;
+            border-bottom: 1px solid var(--yhr_line);
+            font-family: Georgia, "Songti SC", serif;
+            font-size: 0.98rem;
+            letter-spacing: 1px;
+        }
+
         .course-list {
             list-style: none;
-            margin-top: 14px;
+            margin-top: 10px;
         }
 
         .course-list .yhr_group {
-            margin: 16px 6px 6px;
-            font-size: 0.66rem;
-            color: #a3aeba;
-            letter-spacing: 1px;
+            margin: 14px 8px 6px;
+            font-size: 0.64rem;
+            letter-spacing: 1.6px;
+            color: #b3a695;
         }
 
         .course-list a {
             display: block;
-            padding: 9px 12px;
-            margin-bottom: 2px;
-            border-radius: 8px;
-            font-size: 0.8rem;
-            color: #4a5a6a;
+            padding: 8px 12px;
+            margin-bottom: 3px;
+            border-left: 3px solid #e3d9ca;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.78rem;
+            color: var(--yhr_ink-soft);
             text-decoration: none;
-            transition: background 0.2s, color 0.2s;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
         }
 
         .course-list a:hover {
-            background: #eef1fe;
-            color: #667eea;
+            background: #f7f0e4;
+            color: var(--yhr_green);
+            border-left-color: var(--yhr_terra);
         }
 
         .course-list a.yhr_active {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: #fff;
+            background: var(--yhr_green);
+            border-left-color: var(--yhr_gold);
+            color: #f7efdf;
             font-weight: 600;
         }
 
-        /* ========== 主内容卡片 ========== */
-        .yhr_main {
-            flex: 1;
-            min-width: 0;
-        }
+        .course-list a.yhr_link-2 { border-left-color: #d9b98f; }
+        .course-list a.yhr_link-3 { border-left-color: #b9c49a; }
+        .course-list a.yhr_link-4 { border-left-color: #d8a58d; }
 
-        .yhr_card {
-            background: rgba(255, 255, 255, 0.96);
+        /* 右：课程内容 */
+        .yhr_content {
+            padding: 24px 24px 28px;
+            background: var(--yhr_surface);
+            border: 1px solid var(--yhr_line);
             border-radius: 18px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
-            padding: 30px 32px 24px;
+            box-shadow: var(--yhr_shadow);
         }
 
-        .yhr_title {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: #222c38;
-        }
-
-        .yhr_subtitle {
-            margin-top: 8px;
-            font-size: 0.8rem;
-            color: #7c8b98;
-        }
-
-        .yhr_section {
-            margin-top: 26px;
-        }
-
-        .yhr_section-title {
+        .yhr_content-head {
             display: flex;
             align-items: center;
-            gap: 8px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: #2b3a4a;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--yhr_line);
         }
 
-        .yhr_section-title::before {
+        .yhr_content-head h2 {
+            font-family: Georgia, "Songti SC", serif;
+            font-size: 1.05rem;
+            letter-spacing: 1px;
+        }
+
+        .yhr_content-head a {
+            flex: none;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: #f1e6d4;
+            color: #8a6a3c;
+            font-size: 0.68rem;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .yhr_content-head a:hover { background: #e9dac0; }
+
+        /* 分区 */
+        .yhr_group-block {
+            margin-top: 24px;
+        }
+
+        .yhr_group-block:first-of-type {
+            margin-top: 18px;
+        }
+
+        .yhr_group-title {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            font-family: Georgia, "Songti SC", serif;
+            font-size: 0.92rem;
+            letter-spacing: 0.6px;
+        }
+
+        .yhr_group-title::after {
             content: "";
-            width: 4px;
-            height: 16px;
-            border-radius: 2px;
-            background: linear-gradient(180deg, #667eea, #764ba2);
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--yhr_line), transparent);
         }
 
-        .yhr_section-desc {
+        .yhr_group-desc {
             margin: 6px 0 14px;
-            font-size: 0.76rem;
-            color: #8b98a4;
+            font-size: 0.72rem;
+            color: var(--yhr_muted);
         }
 
-        /* ========== 模块卡片：首页入口之二 ========== */
+        /* 卡片栅格 */
         .yhr_grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
         }
 
         .module-card {
+            position: relative;
             display: block;
-            padding: 16px 18px;
-            border: 1px solid #e8ecf2;
-            border-radius: 12px;
+            padding: 16px 16px 14px;
             background: #fff;
-            text-decoration: none;
+            border: 1px solid var(--yhr_line);
+            border-radius: 12px;
             color: inherit;
-            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            text-decoration: none;
+            transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+        }
+
+        .module-card::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 14px;
+            bottom: 14px;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            background: var(--yhr_card-accent, var(--yhr_terra));
+            opacity: 0;
+            transition: opacity 0.22s;
         }
 
         .module-card:hover {
             transform: translateY(-3px);
-            border-color: #c7d0fb;
-            box-shadow: 0 10px 24px rgba(102, 126, 234, 0.18);
+            border-color: #d6c8b2;
+            box-shadow: 0 14px 28px -18px rgba(58, 44, 30, 0.6);
         }
 
+        .module-card:hover::after { opacity: 1; }
+
         .yhr_item-no {
-            display: inline-block;
-            font-size: 0.68rem;
-            font-weight: 700;
-            color: #667eea;
-            background: #eef1fe;
-            border-radius: 6px;
-            padding: 2px 8px;
-            margin-bottom: 8px;
-            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            margin-bottom: 10px;
+            border-radius: 9px;
+            background: #f2ebe0;
+            color: var(--yhr_card-accent, var(--yhr_terra));
+            font-family: Georgia, serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.5px;
         }
 
         .yhr_item-title {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 600;
-            color: #26313c;
+            color: var(--yhr_ink);
+            letter-spacing: 0.3px;
         }
 
         .yhr_item-desc {
             margin-top: 6px;
-            font-size: 0.74rem;
-            line-height: 1.7;
-            color: #8b98a4;
+            font-size: 0.72rem;
+            line-height: 1.75;
+            color: var(--yhr_muted);
         }
 
         .yhr_arrow {
             margin-top: 10px;
-            font-size: 0.72rem;
-            color: #667eea;
-            font-weight: 600;
+            font-size: 0.7rem;
+            color: var(--yhr_card-accent, var(--yhr_terra));
+            letter-spacing: 0.6px;
         }
 
-        /* ========== 页脚链接：首页入口之三 ========== */
+        /* 分组强调色 */
+        .yhr_tone-1 { --yhr_card-accent: #b65c38; }
+        .yhr_tone-2 { --yhr_card-accent: #6f7f4f; }
+        .yhr_tone-3 { --yhr_card-accent: #c79542; }
+
+        /* ===================== 页脚 ===================== */
         .yhr_footer {
-            margin-top: 30px;
-            padding-top: 18px;
-            border-top: 1px solid #eef0f4;
+            margin-top: 20px;
+            padding: 20px 22px 18px;
+            background: var(--yhr_surface);
+            border: 1px solid var(--yhr_line);
+            border-radius: 18px;
+            box-shadow: var(--yhr_shadow);
             text-align: center;
         }
 
@@ -241,36 +540,41 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 6px 14px;
-            margin-bottom: 12px;
+            gap: 6px 16px;
         }
 
         .footer-links a {
-            font-size: 0.74rem;
-            color: #7c8b98;
+            font-size: 0.72rem;
+            color: var(--yhr_muted);
             text-decoration: none;
             transition: color 0.2s;
         }
 
-        .footer-links a:hover {
-            color: #667eea;
-        }
+        .footer-links a:hover { color: var(--yhr_terra); }
 
         .yhr_copy {
-            font-size: 0.72rem;
-            color: #a3aeba;
-            letter-spacing: 0.5px;
+            margin-top: 12px;
+            font-size: 0.68rem;
+            color: #b3a695;
+            letter-spacing: 0.8px;
         }
 
-        /* ========== 响应式 ========== */
-        @media (max-width: 900px) {
-            .yhr_layout {
-                flex-direction: column;
+        /* ===================== 响应式 ===================== */
+        @media (max-width: 980px) {
+            .yhr_hero {
+                grid-template-columns: 1fr;
+                padding: 26px 22px;
             }
 
-            .yhr_sidebar {
-                width: 100%;
-                flex: none;
+            .yhr_panel {
+                min-height: 0;
+            }
+
+            .yhr_body {
+                grid-template-columns: 1fr;
+            }
+
+            .yhr_catalog {
                 position: static;
             }
 
@@ -282,187 +586,238 @@
 
             .course-list .yhr_group {
                 width: 100%;
-                margin: 10px 6px 4px;
+                margin: 10px 8px 2px;
             }
 
             .course-list a {
+                border-left: none;
+                border-radius: 8px;
                 margin-bottom: 0;
             }
         }
 
         @media (max-width: 640px) {
-            body {
-                padding: 16px 10px 24px;
-            }
+            body { padding: 18px 12px 30px; }
 
-            .yhr_card {
-                padding: 22px 18px 18px;
-            }
+            .yhr_topbar { padding: 12px 14px; }
 
-            .yhr_grid {
-                grid-template-columns: 1fr;
-            }
+            .yhr_brand h1 { font-size: 1rem; }
 
-            .yhr_title {
-                font-size: 1.2rem;
-            }
+            .yhr_hero-title { font-size: 1.6rem; }
+
+            .yhr_grid { grid-template-columns: 1fr; }
+
+            .yhr_content { padding: 18px 16px 22px; }
+
+            .yhr_stat { flex: 1 1 90px; min-width: 0; }
         }
     </style>
 </head>
 <body>
-    <div class="yhr_layout">
-        <!-- 侧边栏：入口一 course-list -->
-        <aside class="yhr_sidebar">
+    <div class="yhr_page">
+        <!-- 顶部栏 -->
+        <header class="yhr_topbar">
             <div class="yhr_brand">
-                <div class="yhr_avatar">叶</div>
+                <div class="yhr_logo">叶</div>
                 <div>
-                    <div class="yhr_name">叶浩然</div>
-                    <p class="yhr_meta">学号 24002120407</p>
+                    <h1>高级网页设计</h1>
+                    <p>叶浩然 · 24002120407</p>
                 </div>
             </div>
-            <nav>
-                <ul class="course-list">
-                    <li><a class="yhr_active" href="index.html">首页</a></li>
-                    <li class="yhr_group">移动端交互任务</li>
-                    <li><a href="touch-probe.html">任务一 · 触摸事件探针</a></li>
-                    <li><a href="mobile-gesture.html">任务二 · 美食卡片滑动</a></li>
-                    <li><a href="mobile-zoom.html">任务三 · 图片查看器</a></li>
-                    <li><a href="mobile-sensor.html">任务四 · 摇一摇抽菜谱</a></li>
-                    <li class="yhr_group">课堂练习</li>
-                    <li><a href="swiper-task.html">Swiper 轮播任务</a></li>
-                    <li><a href="tab-news.html">新闻 Tab 选项卡</a></li>
-                    <li><a href="tushuwenjian.html">图书分类页</a></li>
-                    <li><a href="svg.html">SVG 图标</a></li>
-                    <li><a href="review-flex.html">布局复习</a></li>
-                    <li class="yhr_group">LLM 实践测试</li>
-                    <li><a href="11.25.html">智慧校园生活服务平台</a></li>
-                </ul>
-            </nav>
-        </aside>
+            <a class="yhr_navbtn" href="#yhrCatalog">课程目录</a>
+        </header>
 
-        <!-- 主内容 -->
-        <main class="yhr_main">
-            <div class="yhr_card">
-                <header>
-                    <h1 class="yhr_title">高级网页设计 · 作业汇总</h1>
-                    <p class="yhr_subtitle">叶浩然 · 24002120407 · 2026-2027-1</p>
-                </header>
+        <!-- 主视觉 -->
+        <section class="yhr_hero">
+            <div class="yhr_hero-left">
+                <span class="yhr_pill">2026-2027-1</span>
+                <h2 class="yhr_hero-title">高级网页设计<br><em>作业汇总</em></h2>
+                <p class="yhr_hero-sub">叶浩然 · 24002120407</p>
+                <p class="yhr_hero-desc">移动端交互任务 · 课堂练习 · LLM 实践测试</p>
 
-                <!-- 移动端交互任务 -->
-                <section class="yhr_section">
-                    <h2 class="yhr_section-title">移动端交互任务</h2>
-                    <p class="yhr_section-desc">建议用手机打开，或在浏览器 DevTools 设备模式下体验</p>
+                <div class="yhr_stats">
+                    <div class="yhr_stat">
+                        <b>04</b>
+                        <span>移动端任务</span>
+                    </div>
+                    <div class="yhr_stat yhr_stat-green">
+                        <b>05</b>
+                        <span>课堂练习</span>
+                    </div>
+                    <div class="yhr_stat yhr_stat-gold">
+                        <b>01</b>
+                        <span>LLM 实践</span>
+                    </div>
+                </div>
+            </div>
 
-                    <!-- 模块卡片：入口二 module-card -->
+            <aside class="yhr_panel">
+                <div class="yhr_panel-head">
+                    <span>课程实践</span>
+                    <span>2026</span>
+                </div>
+
+                <div class="yhr_orbit"><span>YHR</span></div>
+
+                <div class="yhr_panel-rows">
+                    <div class="yhr_panel-row">
+                        <span>课程主题</span>
+                        <b>高级网页设计</b>
+                    </div>
+                    <div class="yhr_panel-row">
+                        <span>学期安排</span>
+                        <b>2026-2027-1</b>
+                    </div>
+                    <div class="yhr_panel-row">
+                        <span>页面总数</span>
+                        <b>10 个</b>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <!-- 目录 + 内容 -->
+        <div class="yhr_body" id="yhrCatalog">
+            <!-- 左侧：课堂目录（入口一 course-list） -->
+            <aside class="yhr_catalog">
+                <h2>课堂目录</h2>
+                <nav>
+                    <ul class="course-list">
+                        <li><a class="yhr_active" href="index.html">首页</a></li>
+                        <li class="yhr_group">移动端交互任务</li>
+                        <li><a class="yhr_link-1" href="touch-probe.html">任务一 · 触摸事件探针</a></li>
+                        <li><a class="yhr_link-1" href="mobile-gesture.html">任务二 · 美食卡片滑动</a></li>
+                        <li><a class="yhr_link-1" href="mobile-zoom.html">任务三 · 图片查看器</a></li>
+                        <li><a class="yhr_link-1" href="mobile-sensor.html">任务四 · 摇一摇抽菜谱</a></li>
+                        <li class="yhr_group">课堂练习</li>
+                        <li><a class="yhr_link-2" href="swiper-task.html">Swiper 轮播任务</a></li>
+                        <li><a class="yhr_link-2" href="tab-news.html">新闻 Tab 选项卡</a></li>
+                        <li><a class="yhr_link-2" href="tushuwenjian.html">图书分类页</a></li>
+                        <li><a class="yhr_link-2" href="svg.html">SVG 图标</a></li>
+                        <li><a class="yhr_link-2" href="review-flex.html">布局复习</a></li>
+                        <li class="yhr_group">LLM 实践测试</li>
+                        <li><a class="yhr_link-4" href="11.25.html">智慧校园生活服务平台</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- 右侧：课程内容（入口二 module-card） -->
+            <section class="yhr_content">
+                <div class="yhr_content-head">
+                    <h2>课程内容</h2>
+                    <a href="#yhrFooter">课程汇总</a>
+                </div>
+
+                <div class="yhr_group-block yhr_tone-1">
+                    <h3 class="yhr_group-title">移动端交互任务</h3>
+                    <p class="yhr_group-desc">建议用手机打开，或在浏览器 DevTools 设备模式下体验</p>
+
                     <div class="yhr_grid">
                         <a class="module-card" href="touch-probe.html">
-                            <span class="yhr_item-no">任务一</span>
+                            <span class="yhr_item-no">01</span>
                             <div class="yhr_item-title">触摸事件探针</div>
                             <p class="yhr_item-desc">依次完成单击、拖动、快速滑、双指、长按，自动记录事件触发顺序</p>
                             <p class="yhr_arrow">打开页面 →</p>
                         </a>
 
                         <a class="module-card" href="mobile-gesture.html">
-                            <span class="yhr_item-no">任务二</span>
+                            <span class="yhr_item-no">02</span>
                             <div class="yhr_item-title">美食卡片滑动</div>
                             <p class="yhr_item-desc">左右滑动切换四道菜，40px 阈值、边界提示与 300ms 冷却</p>
                             <p class="yhr_arrow">打开页面 →</p>
                         </a>
 
                         <a class="module-card" href="mobile-zoom.html">
-                            <span class="yhr_item-no">任务三</span>
+                            <span class="yhr_item-no">03</span>
                             <div class="yhr_item-title">图片查看器</div>
                             <p class="yhr_item-desc">双指缩放 1~4 倍、单指拖动、双击在 1x 与 2x 之间切换</p>
                             <p class="yhr_arrow">打开页面 →</p>
                         </a>
 
                         <a class="module-card" href="mobile-sensor.html">
-                            <span class="yhr_item-no">任务四</span>
+                            <span class="yhr_item-no">04</span>
                             <div class="yhr_item-title">摇一摇抽菜谱</div>
                             <p class="yhr_item-desc">监听 devicemotion 检测摇动，抽取今日菜谱，附降级按钮</p>
                             <p class="yhr_arrow">打开页面 →</p>
                         </a>
                     </div>
+                </div>
 
-                </section>
-
-                <!-- 课堂练习 -->
-                <section class="yhr_section">
-                    <h2 class="yhr_section-title">课堂练习</h2>
-                    <p class="yhr_section-desc">课程中完成的组件与布局练习</p>
+                <div class="yhr_group-block yhr_tone-2">
+                    <h3 class="yhr_group-title">课堂练习</h3>
+                    <p class="yhr_group-desc">课程中完成的组件与布局练习</p>
 
                     <div class="yhr_grid">
                         <a class="module-card" href="swiper-task.html">
-                            <span class="yhr_item-no">组件</span>
+                            <span class="yhr_item-no">05</span>
                             <div class="yhr_item-title">Swiper 轮播任务</div>
                             <p class="yhr_item-desc">Swiper 轮播组件的四个初始化任务</p>
                             <p class="yhr_arrow">打开页面 →</p>
                         </a>
 
                         <a class="module-card" href="tab-news.html">
-                            <span class="yhr_item-no">组件</span>
+                            <span class="yhr_item-no">06</span>
                             <div class="yhr_item-title">新闻 Tab 选项卡</div>
                             <p class="yhr_item-desc">Tab 切换新闻列表，原生 JS 实现</p>
                             <p class="yhr_arrow">打开页面 →</p>
                         </a>
 
                         <a class="module-card" href="tushuwenjian.html">
-                            <span class="yhr_item-no">布局</span>
+                            <span class="yhr_item-no">07</span>
                             <div class="yhr_item-title">图书分类页</div>
                             <p class="yhr_item-desc">文学社科类图书展示页面</p>
                             <p class="yhr_arrow">打开页面 →</p>
                         </a>
 
                         <a class="module-card" href="svg.html">
-                            <span class="yhr_item-no">图形</span>
+                            <span class="yhr_item-no">08</span>
                             <div class="yhr_item-title">SVG 图标</div>
                             <p class="yhr_item-desc">SVG 矢量图标绘制练习</p>
                             <p class="yhr_arrow">打开页面 →</p>
                         </a>
 
                         <a class="module-card" href="review-flex.html">
-                            <span class="yhr_item-no">布局</span>
+                            <span class="yhr_item-no">09</span>
                             <div class="yhr_item-title">布局复习</div>
                             <p class="yhr_item-desc">Flex 等 CSS 布局方式复习</p>
                             <p class="yhr_arrow">打开页面 →</p>
                         </a>
                     </div>
-                </section>
+                </div>
 
-                <!-- LLM 实践测试 -->
-                <section class="yhr_section">
-                    <h2 class="yhr_section-title">LLM 实践测试</h2>
-                    <p class="yhr_section-desc">基于七牛云 Qwen 系列大模型搭建的智慧校园服务平台原型</p>
+                <div class="yhr_group-block yhr_tone-3">
+                    <h3 class="yhr_group-title">LLM 实践测试</h3>
+                    <p class="yhr_group-desc">基于七牛云 Qwen 系列大模型搭建的智慧校园服务平台原型</p>
 
                     <div class="yhr_grid">
                         <a class="module-card" href="11.25.html">
-                            <span class="yhr_item-no">实践</span>
+                            <span class="yhr_item-no">10</span>
                             <div class="yhr_item-title">智慧校园生活服务平台</div>
                             <p class="yhr_item-desc">在线客服 · RAG 知识库 · 图像识别 · 语音识别</p>
                             <p class="yhr_arrow">打开页面 →</p>
                         </a>
                     </div>
-                </section>
+                </div>
+            </section>
+        </div>
 
-                <!-- 页脚：入口三 footer-links -->
-                <footer class="yhr_footer">
-                    <nav class="footer-links">
-                        <a href="index.html">首页</a>
-                        <a href="touch-probe.html">任务一</a>
-                        <a href="mobile-gesture.html">任务二</a>
-                        <a href="mobile-zoom.html">任务三</a>
-                        <a href="mobile-sensor.html">任务四</a>
-                        <a href="swiper-task.html">Swiper</a>
-                        <a href="tab-news.html">Tab 选项卡</a>
-                        <a href="tushuwenjian.html">图书分类</a>
-                        <a href="svg.html">SVG</a>
-                        <a href="review-flex.html">布局复习</a>
-                        <a href="11.25.html">LLM 实践</a>
-                    </nav>
-                    <p class="yhr_copy">叶浩然 · 高级网页设计作业汇总 · 2026-2027-1</p>
-                </footer>
-            </div>
-        </main>
+        <!-- 页脚（入口三 footer-links） -->
+        <footer class="yhr_footer" id="yhrFooter">
+            <nav class="footer-links">
+                <a href="index.html">首页</a>
+                <a href="touch-probe.html">任务一</a>
+                <a href="mobile-gesture.html">任务二</a>
+                <a href="mobile-zoom.html">任务三</a>
+                <a href="mobile-sensor.html">任务四</a>
+                <a href="swiper-task.html">Swiper</a>
+                <a href="tab-news.html">Tab 选项卡</a>
+                <a href="tushuwenjian.html">图书分类</a>
+                <a href="svg.html">SVG</a>
+                <a href="review-flex.html">布局复习</a>
+                <a href="11.25.html">LLM 实践</a>
+            </nav>
+            <p class="yhr_copy">叶浩然 · 高级网页设计作业汇总 · 2026-2027-1</p>
+        </footer>
     </div>
 </body>
 </html>
