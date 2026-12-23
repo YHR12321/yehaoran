@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<!--
+=========================================================
+ * 文件名称：flex-practice.html
+ * 作    者：叶浩然
+ * 学    号：24002120407
+ * 建立时间：2026-12-23
+ * 大模型：Trae
+ * 功能名称：Flex 布局练习页（导航 / 三等分 / 响应式 / 侧边栏 四个案例）
+ * =========================================================
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flex 练习 · 高级网页设计</title>
+    <style>
+        /* ===================== 全局 ===================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #eef1f5;
+            /* 浅灰底 + 细点纹理，贴近参考图背景 */
+            background-image: radial-gradient(#d5dae2 1px, transparent 1px);
+            background-size: 18px 18px;
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            color: #2c3440;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ===================== 顶部渐变标题栏 ===================== */
+        .yhr_header {
+            position: relative;
+            padding: 14px 20px;
+            text-align: center;
+            background: linear-gradient(90deg, #e01f1f 0%, #59a98c 50%, #9333d6 100%);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        .yhr_header h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 3px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+        }
+
+        /* 返回首页按钮：固定在标题栏右上角 */
+        #yhr_homeLink {
+            position: absolute;
+            top: 50%;
+            right: 16px;
+            transform: translateY(-50%);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #2b3f8f, #7b2fb8);
+            color: #fff;
+            font-size: 0.7rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            transition: opacity 0.2s;
+        }
+
+        #yhr_homeLink:hover {
+            opacity: 0.88;
+        }
+
+        #yhr_homeLink::before {
+            content: "◀";
+            font-size: 0.6rem;
+        }
+
+        /* ===================== 内容容器 ===================== */
+        .yhr_wrap {
+            max-width: 520px;
+            margin: 26px auto 40px;
+            padding: 0 16px;
+        }
+
+        /* 每个案例卡片 */
+        .yhr_case {
+            margin-bottom: 14px;
+            padding: 14px 16px 16px;
+            background: #fff;
+            border: 1px solid #d9dee6;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(30, 40, 60, 0.05);
+        }
+
+        .yhr_case-title {
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #232b36;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===================== 案例一：导航布局 ===================== */
+        .yhr_navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 12px;
+            background: rgba(120, 128, 140, 0.32);
+        }
+
+        .yhr_navbar .yhr_logo {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #33e0ae;
+            letter-spacing: 0.5px;
+        }
+
+        .yhr_nav-list {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            list-style: none;
+        }
+
+        .yhr_nav-list a {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #f3f5f8;
+            transition: color 0.2s;
+        }
+
+        .yhr_nav-list a:hover {
+            color: #33e0ae;
+        }
+
+        /* ===================== 案例二：三等分布局 ===================== */
+        .yhr_three {
+            display: flex;
+            gap: 8px;
+            padding: 8px;
+            background: #ffff00;
+        }
+
+        .yhr_three div {
+            flex: 1;
+            padding: 10px 8px;
+            font-size: 0.7rem;
+            text-align: center;
+            color: #fff;
+            background: #b9bec6;
+        }
+
+        .yhr_three div:nth-child(1) {
+            background: #c9ccd2;
+            color: #4a5260;
+        }
+
+        .yhr_three div:nth-child(2) {
+            background: #8f1f1f;
+        }
+
+        .yhr_three div:nth-child(3) {
+            background: #0b9c1e;
+        }
+
+        /* ===================== 案例三：响应式布局 ===================== */
+        .yhr_responsive {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .yhr_responsive div {
+            flex: 1 1 30%;
+            padding: 10px 6px;
+            font-size: 0.7rem;
+            text-align: center;
+            color: #123;
+            background: #17e39a;
+            transition: transform 0.25s ease;
+        }
+
+        /* 卡片四独占一行 */
+        .yhr_responsive div:nth-child(4) {
+            flex: 1 1 100%;
+        }
+
+        .yhr_responsive div:hover {
+            transform: translateY(-3px);
+        }
+
+        /* ===================== 案例四：侧边栏布局 ===================== */
+        .yhr_sidebar {
+            display: flex;
+            gap: 10px;
+            height: 118px;
+        }
+
+        .yhr_sidebar aside {
+            flex: 0 0 92px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 10px;
+            background: #cfd3d9;
+            color: #f7f9fb;
+            font-size: 0.68rem;
+            letter-spacing: 0.5px;
+        }
+
+        .yhr_sidebar .yhr_main {
+            flex: 1;
+            display: flex;
+            gap: 10px;
+        }
+
+        .yhr_sidebar .yhr_main div {
+            flex: 1;
+            background: #0d7a12;
+        }
+
+        /* ===================== 页脚 ===================== */
+        .yhr_foot {
+            padding: 14px 0 4px;
+            text-align: center;
+            font-size: 0.68rem;
+            color: #8d97a5;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===================== 响应式 ===================== */
+        @media (max-width: 560px) {
+            .yhr_header h1 {
+                font-size: 1.05rem;
+                letter-spacing: 1.5px;
+            }
+
+            #yhr_homeLink {
+                padding: 4px 8px;
+                font-size: 0.64rem;
+            }
+
+            .yhr_wrap {
+                margin-top: 18px;
+                padding: 0 12px;
+            }
+
+            .yhr_navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .yhr_nav-list {
+                gap: 12px;
+            }
+
+            .yhr_sidebar aside {
+                flex: 0 0 72px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 渐变标题栏 -->
+    <header class="yhr_header">
+        <h1>Flex 布局复习</h1>
+        <a id="yhr_homeLink" href="index.html">返回首页</a>
+    </header>
+
+    <main class="yhr_wrap">
+        <!-- 案例一：导航布局 -->
+        <section class="yhr_case">
+            <h2 class="yhr_case-title">案例一、导航布局</h2>
+            <nav class="yhr_navbar">
+                <a class="yhr_logo" href="#">MyWebsite</a>
+                <ul class="yhr_nav-list">
+                    <li><a href="#">首页</a></li>
+                    <li><a href="#">关于</a></li>
+                    <li><a href="#">服务</a></li>
+                    <li><a href="#">联系</a></li>
+                </ul>
+            </nav>
+        </section>
+
+        <!-- 案例二：三等分布局 -->
+        <section class="yhr_case">
+            <h2 class="yhr_case-title">案例二、三等分布局</h2>
+            <div class="yhr_three">
+                <div>第一列</div>
+                <div>第二列</div>
+                <div>第三列</div>
+            </div>
+        </section>
+
+        <!-- 案例三：响应式布局 -->
+        <section class="yhr_case">
+            <h2 class="yhr_case-title">案例三、响应式布局</h2>
+            <div class="yhr_responsive">
+                <div>卡片1</div>
+                <div>卡片2</div>
+                <div>卡片3</div>
+                <div>卡片4</div>
+            </div>
+        </section>
+
+        <!-- 案例四：侧边栏布局 -->
+        <section class="yhr_case">
+            <h2 class="yhr_case-title">案例四、侧边栏布局</h2>
+            <div class="yhr_sidebar">
+                <aside>侧边栏</aside>
+                <div class="yhr_main">
+                    <div></div>
+                    <div></div>
+                </div>
+            </div>
+        </section>
+
+        <p class="yhr_foot">叶浩然 · 24002120407 · Flex 布局课堂练习</p>
+    </main>
+</body>
+</html>

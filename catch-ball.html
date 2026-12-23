@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!--
+=========================================================
+ * 文件名称：catch-ball.html
+ * 作    者：叶浩然
+ * 学    号：24002120407
+ * 建立时间：2026-12-23
+ * 大模型：Trae
+ * 功能名称：抓小球游戏 —— 点击红球加 2 分，点空白扣 1 分，小球每 2 秒随机换位置
+ * =========================================================
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抓小球游戏|函数的三个方法的应用</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f0f8ff;
+            overflow: hidden;
+            font-size: 24px;
+        }
+
+        #yhrInfo {
+            padding: 16px;
+            background: #222;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+        }
+
+        .yhr_ball {
+            width: 50px;
+            height: 50px;
+            background: red;
+            border-radius: 50%;
+            position: fixed;
+            cursor: pointer;
+        }
+
+        /* 右上角返回首页按钮 */
+        #yhr_homeLink {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 9999;
+            background: #345ca8;
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body>
+    <a id="yhr_homeLink" href="index.html">← 返回首页</a>
+    <div id="yhrInfo">当前分数：<span id="yhrScore">0</span></div>
+    <div class="yhr_ball" id="yhrBall"></div>
+
+    <script>
+        /* 游戏状态与需要用到的 DOM，const 常量只保证引用地址不变，内部数据仍可修改 */
+        const yhr_game = {
+            score: 0,
+            ballDom: document.getElementById('yhrBall'),
+            scoreDom: document.getElementById('yhrScore'),
+            infoDom: document.getElementById('yhrInfo')
+        };
+
+        /**
+         * 函数主要实现功能：在小球不被信息栏遮挡的可视区域内随机生成位置，并移动小球
+         * @returns {void} 无返回值，直接修改小球的 left / top 样式
+         */
+        function yhrMoveBall() {
+            const yhr_ballRect = yhr_game.ballDom.getBoundingClientRect();
+            const yhr_infoHeight = yhr_game.infoDom.getBoundingClientRect().height;
+            const yhr_maxX = Math.max(0, window.innerWidth - yhr_ballRect.width);
+            const yhr_maxY = Math.max(0, window.innerHeight - yhr_infoHeight - yhr_ballRect.height);
+            const yhr_randomX = Math.floor(Math.random() * (yhr_maxX + 1));
+            const yhr_randomY = yhr_infoHeight + Math.floor(Math.random() * (yhr_maxY + 1));
+
+            yhr_game.ballDom.style.left = yhr_randomX + 'px';
+            yhr_game.ballDom.style.top = yhr_randomY + 'px';
+        }
+
+        /**
+         * 函数主要实现功能：把当前分数同步显示到页面顶部
+         * @returns {void} 无返回值
+         */
+        function yhr_updateScore() {
+            yhr_game.scoreDom.textContent = yhr_game.score;
+        }
+
+        /**
+         * 函数主要实现功能：处理页面点击——点到小球加 2 分并换位置，点到空白扣 1 分
+         * @param {MouseEvent} yhr_event - 浏览器派发的点击事件对象
+         * @returns {void} 无返回值
+         */
+        function yhr_handleClick(yhr_event) {
+            const yhr_target = yhr_event.target;
+            if (!(yhr_target instanceof Element)) {
+                return;
+            }
+
+            if (yhr_target.closest('#yhrBall')) {
+                yhr_game.score += 2;
+                yhr_updateScore();
+                yhrMoveBall();
+            } else if (!yhr_target.closest('#yhrInfo')) {
+                yhr_game.score -= 1;
+                yhr_updateScore();
+            }
+        }
+
+        /* 监听 document，点击落在 body 或 html 空白处也能被捕获 */
+        document.addEventListener('click', yhr_handleClick);
+
+        /* 窗口尺寸变化时重新计算小球位置，避免跑到可视区外 */
+        window.addEventListener('resize', yhrMoveBall);
+
+        /* 页面打开时先放一次小球，之后每 2 秒随机换一次位置 */
+        yhrMoveBall();
+        setInterval(yhrMoveBall, 2000);
+    </script>
+</body>
+</html>

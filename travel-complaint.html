@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<!--
+=========================================================
+ * 文件名称：travel-complaint.html
+ * 作    者：叶浩然
+ * 学    号：24002120407
+ * 建立时间：2026-12-23
+ * 大模型：Trae
+ * 功能名称：旅游投诉新闻 Tab 聚合页（最新投诉 / 官方回应 / 追踪调查 三个分类）
+ * =========================================================
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅游投诉 - 叶浩然</title>
+    <style>
+        /* ===== 首页入口 ===== */
+        #yhr_homeLink {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 9999;
+            padding: 8px 16px;
+            background: #345ca8;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
+        }
+
+        #yhr_homeLink:hover {
+            background: #274787;
+        }
+
+        /* ===== 基础重置 ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+            background: #fff;
+            color: #333;
+            padding: 30px 20px;
+        }
+
+        .yhr_container {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        /* ===== Tab 栏（选中 = 三面红线 + 粗红下划线；未选中 = 底部蓝线） ===== */
+        .yhr_tabbar {
+            display: flex;
+            border-bottom: 2px solid #345ca8;
+        }
+
+        .yhr_tab-item {
+            padding: 10px 22px;
+            font-size: 15px;
+            color: #666;
+            cursor: pointer;
+            user-select: none;
+            font-weight: 400;
+            border-bottom: 2px solid #345ca8;
+            margin-bottom: -2px;
+            transition: color .15s, border-color .15s;
+        }
+
+        .yhr_tab-item:hover {
+            color: #c00;
+        }
+
+        /* 选中态 */
+        .yhr_tab-item.yhr_active {
+            color: #c00;
+            font-weight: bold;
+            border-top: 3px solid #c00;
+            border-left: 3px solid #c00;
+            border-right: 3px solid #c00;
+            border-bottom: 3px solid #c00;
+            margin-bottom: -3px;
+        }
+
+        /* ===== 新闻列表 ===== */
+        .yhr_tab-panel {
+            display: none;
+        }
+
+        .yhr_tab-panel.yhr_active {
+            display: block;
+        }
+
+        .yhr_news-list {
+            list-style: none;
+        }
+
+        .yhr_news-list li {
+            padding: 10px 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+            border-bottom: 1px dashed #f0f0f0;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .yhr_news-list li:last-child {
+            border-bottom: none;
+        }
+
+        .yhr_news-list li::before {
+            content: "·";
+            color: #c00;
+            font-weight: bold;
+            margin-right: 8px;
+            flex-shrink: 0;
+            line-height: 1.6;
+        }
+
+        .yhr_news-list li:hover {
+            color: #c00;
+        }
+    </style>
+</head>
+<body>
+    <a id="yhr_homeLink" href="index.html">← 返回首页</a>
+
+    <div class="yhr_container">
+        <!-- Tab 按钮栏 -->
+        <div class="yhr_tabbar">
+            <div class="yhr_tab-item">最新投诉</div>
+            <div class="yhr_tab-item">官方回应</div>
+            <div class="yhr_tab-item">追踪调查</div>
+        </div>
+
+        <!-- 内容面板 -->
+        <div class="yhr_panels">
+            <!-- 最新投诉 -->
+            <div class="yhr_tab-panel">
+                <ul class="yhr_news-list">
+                    <li>北京火车站出租车乱象调查 司机计价器怀...</li>
+                    <li>公园盲人游客“纵容” 网友建议被驳回</li>
+                    <li>昆明明湖游客“棘手碰瓷” 同行游客立...</li>
+                    <li>四川一星级公园遭曝光 今年未“荣膺”</li>
+                    <li>北京北海金棕酒柱遭莫文英签名“破坏”</li>
+                    <li>北京动物园门票现猫腻 低价门票“雪藏”</li>
+                    <li>不子女不满“无购物”投诉旅行社 东西一再议</li>
+                    <li>老年人参团旅游权益受损 旅行社被吸老人</li>
+                </ul>
+            </div>
+
+            <!-- 官方回应 -->
+            <div class="yhr_tab-panel">
+                <ul class="yhr_news-list">
+                    <li>大绿鸭、温情鸿腾热闹 法官解读"山寨鸭"是</li>
+                    <li>中国旅游局回应："团队价格体系正常"</li>
+                    <li>国家旅游局应新《旅游法》实施旅行社</li>
+                    <li>出游纠纷可依《旅游法》 明确旅游投诉</li>
+                    <li>解读新旅游法"三高" 自费或获可安心</li>
+                    <li>《旅游法》将抑制"零负团费"和"门票经"</li>
+                    <li>文明旅游将入旅游合同 行为指南和公约将作</li>
+                    <li>天津二季度旅行社服务质量发布 投诉涉及</li>
+                    <li>教理：国家法定节假日有景区景点免收</li>
+                </ul>
+            </div>
+
+            <!-- 追踪调查 -->
+            <div class="yhr_tab-panel">
+                <ul class="yhr_news-list">
+                    <li>《旅游法》实施半月 自费景区遭正规一日游</li>
+                    <li>追踪香格里拉投诉："住客参" 沙事导游已</li>
+                    <li>导导游转型升级"攻略" 旅行社自行让己</li>
+                    <li>九寨沟何时变成"无购物"？——数千游客</li>
+                    <li>九寨沟为何仍现消费陷阱？</li>
+                    <li>旅游之尴尬："整容"博物馆、女士隐性进</li>
+                    <li>记者暗访兵马俑景区：玉器店买 过期门票</li>
+                    <li>假冒游客潜客长城 玉买怒女士怒发文字</li>
+                    <li>39家旅游单位违法被罚1800万 购物结盟统</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * 函数主要实现功能：Tab 选项卡构造器，负责收集按钮与面板、绑定点击并初始化选中项
+         * @param {Object} yhr_options - 配置对象
+         * @param {string} yhr_options.tabSelector - tab 按钮选择器
+         * @param {string} yhr_options.panelSelector - 内容面板选择器
+         * @param {number} [yhr_options.defaultIndex] - 默认选中的下标，默认 0
+         * @param {string} [yhr_options.activeClass] - 选中态类名，默认 yhr_active
+         * @returns {void} 无返回值
+         */
+        function yhr_Tab(yhr_options) {
+            this.yhr_tabSelector = yhr_options.tabSelector || '.yhr_tab-item';
+            this.yhr_panelSelector = yhr_options.panelSelector || '.yhr_tab-panel';
+            this.yhr_defaultIndex = (typeof yhr_options.defaultIndex === 'number') ? yhr_options.defaultIndex : 0;
+            this.yhr_activeClass = yhr_options.activeClass || 'yhr_active';
+
+            this.yhr_tabs = document.querySelectorAll(this.yhr_tabSelector);
+            this.yhr_panels = document.querySelectorAll(this.yhr_panelSelector);
+
+            this.yhr_bindEvents();
+            this.yhr_switch(this.yhr_defaultIndex);
+        }
+
+        /**
+         * 函数主要实现功能：给每个 tab 按钮绑定点击事件，点击时切换到对应下标的分类
+         * @returns {void} 无返回值
+         */
+        yhr_Tab.prototype.yhr_bindEvents = function () {
+            var yhr_self = this;
+            this.yhr_tabs.forEach(function (yhr_tabEl, yhr_index) {
+                yhr_tabEl.addEventListener('click', function () {
+                    yhr_self.yhr_switch(yhr_index);
+                });
+            });
+        };
+
+        /**
+         * 函数主要实现功能：先清除所有按钮与面板的选中态，再给目标下标的按钮与面板加上选中态
+         * @param {number} yhr_index - 要激活的 tab 下标，从 0 开始
+         * @returns {void} 无返回值
+         */
+        yhr_Tab.prototype.yhr_switch = function (yhr_index) {
+            var yhr_activeClass = this.yhr_activeClass;
+
+            /* 第一步：清除所有选中状态 */
+            this.yhr_tabs.forEach(function (yhr_tabEl) {
+                yhr_tabEl.classList.remove(yhr_activeClass);
+            });
+            this.yhr_panels.forEach(function (yhr_panelEl) {
+                yhr_panelEl.classList.remove(yhr_activeClass);
+            });
+
+            /* 第二步：设置当前元素的选中状态 */
+            if (this.yhr_tabs[yhr_index]) {
+                this.yhr_tabs[yhr_index].classList.add(yhr_activeClass);
+            }
+            if (this.yhr_panels[yhr_index]) {
+                this.yhr_panels[yhr_index].classList.add(yhr_activeClass);
+            }
+        };
+
+        /**
+         * 函数主要实现功能：页面加载完成后初始化三个 Tab，默认显示「最新投诉」
+         * @returns {void} 无返回值
+         */
+        function yhr_initTabs() {
+            new yhr_Tab({
+                tabSelector: '.yhr_tab-item',
+                panelSelector: '.yhr_tab-panel',
+                defaultIndex: 0,
+                activeClass: 'yhr_active'
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', yhr_initTabs);
+    </script>
+</body>
+</html>

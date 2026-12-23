@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<!--
+=========================================================
+ * 文件名称：poem-gallery.html
+ * 作    者：叶浩然
+ * 学    号：24002120407
+ * 建立时间：2026-12-23
+ * 大模型：Trae
+ * 功能名称：诗词图鉴页 —— 以「上图下文」卡片展示诗词的图片、标题、作者与正文，支持搜索与按标题长度排序
+ * =========================================================
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>诗词图鉴 · 上图下文</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+            color: #1f2937;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 82% 6%, rgba(29, 91, 191, .10), transparent 32%),
+                radial-gradient(circle at 12% 92%, rgba(232, 137, 12, .08), transparent 30%),
+                #f6f8fc;
+        }
+
+        /* 首页入口 */
+        .yhr-home-link {
+            position: fixed;
+            left: 22px;
+            top: 20px;
+            z-index: 10;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            color: #0f2b5b;
+            background: #fff;
+            border: 1px solid #dbe4ff;
+            border-radius: 999px;
+            padding: 9px 20px;
+            box-shadow: 0 6px 16px rgba(15, 43, 91, .10);
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .yhr-home-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(15, 43, 91, .16);
+        }
+
+        .yhr-page {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 52px 22px 60px;
+        }
+
+        /* 页头 */
+        .yhr-head {
+            background: linear-gradient(135deg, #0f2b5b, #1d5bbf);
+            color: #fff;
+            border-radius: 20px;
+            padding: 34px 36px;
+            margin-bottom: 26px;
+            box-shadow: 0 14px 32px rgba(15, 43, 91, .28);
+        }
+
+        .yhr-head .yhr-badge {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            letter-spacing: 2px;
+            background: rgba(255, 255, 255, .14);
+            border: 1px solid rgba(255, 255, 255, .3);
+            margin-bottom: 14px;
+        }
+
+        .yhr-head h1 {
+            font-size: 30px;
+            letter-spacing: 1px;
+            line-height: 1.4;
+        }
+
+        .yhr-head h1 b {
+            color: #ffd166;
+        }
+
+        .yhr-head p {
+            margin-top: 12px;
+            font-size: 14.5px;
+            line-height: 2;
+            color: #d9e3f5;
+        }
+
+        .yhr-head code {
+            background: rgba(255, 255, 255, .16);
+            border-radius: 5px;
+            padding: 1px 7px;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            color: #ffe9b0;
+        }
+
+        /* 卡片网格：每张卡片上图下文 */
+        .yhr-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .yhr-card {
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #e8ecf5;
+            box-shadow: 0 6px 18px rgba(31, 41, 55, .07);
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .yhr-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 32px rgba(15, 43, 91, .16);
+        }
+
+        /* 上半部分：图片 */
+        .yhr-pic {
+            position: relative;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            background: #eef2f9;
+        }
+
+        .yhr-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .45s;
+        }
+
+        .yhr-card:hover .yhr-pic img {
+            transform: scale(1.06);
+        }
+
+        .yhr-no {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            background: rgba(15, 43, 91, .78);
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        /* 下半部分：标题 + 正文 */
+        .yhr-body {
+            padding: 18px 20px 22px;
+        }
+
+        .yhr-body h2 {
+            font-size: 18px;
+            color: #0f2b5b;
+            letter-spacing: .5px;
+            margin-bottom: 10px;
+        }
+
+        .yhr-body p {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #5b6b85;
+        }
+
+        .yhr-body .yhr-line {
+            width: 34px;
+            height: 3px;
+            border-radius: 3px;
+            background: #e8890c;
+            margin-bottom: 12px;
+        }
+
+        /* 新增条目统一用橙色标明 */
+        .yhr-card-new {
+            border-color: #f3c184;
+            box-shadow: 0 8px 22px rgba(232, 137, 12, .16);
+        }
+
+        .yhr-card-new:hover {
+            box-shadow: 0 16px 32px rgba(232, 137, 12, .24);
+        }
+
+        .yhr-new-tag {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(135deg, #f59e0b, #e8890c);
+            border-radius: 999px;
+            padding: 4px 12px;
+            box-shadow: 0 4px 10px rgba(232, 137, 12, .35);
+        }
+
+        .yhr-author {
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #c26a00;
+            letter-spacing: .5px;
+        }
+
+        /* 作者列表 */
+        .yhr-authors {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            background: #fff7ea;
+            border: 1px solid #fbd9a5;
+            border-radius: 16px;
+            padding: 16px 20px;
+            margin-bottom: 26px;
+        }
+
+        .yhr-authors .yhr-authors-label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #b45309;
+        }
+
+        .yhr-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff;
+            border: 1px solid #f0b26b;
+            color: #9a3412;
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 13px;
+        }
+
+        .yhr-chip b {
+            color: #e8890c;
+            font-size: 12px;
+        }
+
+        /* 搜索与排序工具栏 */
+        .yhr-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            background: #fff;
+            border: 1px solid #e8ecf5;
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 18px rgba(31, 41, 55, .06);
+        }
+
+        .yhr-search {
+            flex: 1;
+            min-width: 220px;
+            display: flex;
+            align-items: center;
+            background: #f4f7fc;
+            border: 1.5px solid #dbe4ff;
+            border-radius: 999px;
+            padding: 10px 18px;
+            transition: border-color .2s, background .2s;
+        }
+
+        .yhr-search:focus-within {
+            border-color: #1d5bbf;
+            background: #fff;
+        }
+
+        .yhr-search input {
+            flex: 1;
+            border: 0;
+            background: transparent;
+            outline: none;
+            font-size: 14px;
+            font-family: inherit;
+            color: #1f2937;
+        }
+
+        .yhr-search input::placeholder {
+            color: #9aa7bd;
+        }
+
+        .yhr-sort {
+            border: 1.5px solid #c7d8f8;
+            background: #fff;
+            color: #1d5bbf;
+            font-size: 14px;
+            padding: 10px 20px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all .2s;
+        }
+
+        .yhr-sort:hover {
+            background: #eef4ff;
+        }
+
+        .yhr-count {
+            font-size: 13px;
+            color: #6b7187;
+        }
+
+        /* 加载 / 出错提示 */
+        .yhr-tip {
+            grid-column: 1/-1;
+            text-align: center;
+            font-size: 14px;
+            line-height: 2;
+            color: #6b7187;
+            background: #fff;
+            border: 1px dashed #c7d8f8;
+            border-radius: 16px;
+            padding: 38px 20px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 36px;
+            color: #9ca3af;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        @media (max-width: 560px) {
+            .yhr-home-link {
+                left: 14px;
+                top: 14px;
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+
+            .yhr-page {
+                padding: 64px 16px 44px;
+            }
+
+            .yhr-head {
+                padding: 26px 22px;
+            }
+
+            .yhr-head h1 {
+                font-size: 24px;
+            }
+
+            .yhr-grid {
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a id="yhr_homeLink" class="yhr-home-link" href="index.html">← 返回首页</a>
+
+    <div class="yhr-page">
+        <header class="yhr-head">
+            <span class="yhr-badge">诗 词 图 鉴 · 上 图 下 文</span>
+            <h1>诗词图鉴 · <b>上图下文</b></h1>
+            <p>本页的图片、标题、作者和正文全部来自项目中的 <code>db/db.json</code> → <code>poems</code>，
+            数据已内联在页面中，直接打开即可浏览，无需启动本地服务。</p>
+            <p>支持关键字搜索（标题 / 正文）与按标题长度排序，筛选与排序都在本地完成，
+            不会重新请求数据。</p>
+        </header>
+
+        <!-- 搜索与排序工具栏 -->
+        <div class="yhr-toolbar">
+            <label class="yhr-search">
+                <input id="yhr_searchInput" type="search" placeholder="输入关键字，搜索标题或内容">
+            </label>
+            <button id="yhr_sortBtn" class="yhr-sort" type="button">按标题长度 ↑</button>
+            <span class="yhr-count" id="yhr_count">共 0 首</span>
+        </div>
+
+        <!-- 作者列表 -->
+        <section class="yhr-authors" id="yhr_authors">
+            <span class="yhr-authors-label">作者列表</span>
+            <span class="yhr-chip">正在加载…</span>
+        </section>
+
+        <main class="yhr-grid" id="yhr_poemList">
+            <p class="yhr-tip" id="yhr_status">正在加载诗词数据…</p>
+        </main>
+
+        <footer>数据源 db/db.json · 诗词图鉴 · 叶浩然 24002120407</footer>
+    </div>
+
+    <script>
+        /* 诗词数据：与 db/db.json 的 poems 保持一致，isNew 为 true 的条目用橙色高亮 */
+        var yhr_allPoems = [
+            {
+                title: '短歌行',
+                author: '曹操',
+                content: '你看是不是变了！',
+                pic: 'imgs/poems/poem-6.jpg'
+            },
+            {
+                title: '雨晴',
+                author: '王驾',
+                content: '雨前初见花间蕊，雨后全无叶底花。',
+                pic: 'imgs/poems/poem-2.jpg'
+            },
+            {
+                title: '脊楼',
+                author: '杜甫',
+                content: '花近高楼伤客心，万方多难此登临。',
+                pic: 'imgs/poems/poem-3.jpg'
+            },
+            {
+                title: '鹊桥仙·纤云弄巧',
+                author: '秦观',
+                content: '纤云弄巧，飞星传恨，银汉迢迢暗度。',
+                pic: 'imgs/poems/poem-4.jpg'
+            },
+            {
+                title: '望庐山瀑布',
+                author: '李白',
+                content: '日照香炉生紫烟，遥看瀑布挂前川。',
+                pic: 'imgs/poems/poem-1.jpg',
+                isNew: true
+            },
+            {
+                title: '江雪',
+                author: '柳宗元',
+                content: '千山鸟飞绝，万径人踪灭。',
+                pic: 'imgs/poems/poem-5.jpg',
+                isNew: true
+            }
+        ];
+
+        /* 排序状态：false 表示未开启排序 */
+        var yhr_sortOn = false;
+        /* 排序方向：false 升序，true 降序 */
+        var yhr_sortDesc = false;
+
+        /**
+         * 函数主要实现功能：在列表区域显示提示文字
+         * @param {string} yhr_text - 提示文案
+         * @returns {void} 无返回值
+         */
+        function yhr_showStatus(yhr_text) {
+            var yhr_status = document.getElementById('yhr_status');
+            yhr_status.className = 'yhr-tip';
+            yhr_status.textContent = yhr_text;
+        }
+
+        /**
+         * 函数主要实现功能：创建单张「上图下文」卡片
+         * @param {Object} yhr_poem - 单条诗词数据，包含 pic / title / author / content
+         * @param {number} yhr_index - 序号，从 0 开始，用于左上角编号
+         * @returns {HTMLElement} 组装好的卡片元素
+         */
+        function yhr_createCard(yhr_poem, yhr_index) {
+            var yhr_card = document.createElement('article');
+            yhr_card.className = yhr_poem.isNew ? 'yhr-card yhr-card-new' : 'yhr-card';
+
+            /* 上半部分：图片 */
+            var yhr_pic = document.createElement('div');
+            yhr_pic.className = 'yhr-pic';
+
+            var yhr_img = document.createElement('img');
+            yhr_img.src = yhr_poem.pic;
+            yhr_img.alt = yhr_poem.title || '诗词配图';
+            yhr_img.loading = 'lazy';
+
+            var yhr_no = document.createElement('span');
+            yhr_no.className = 'yhr-no';
+            yhr_no.textContent = yhr_index + 1;
+
+            yhr_pic.appendChild(yhr_img);
+            yhr_pic.appendChild(yhr_no);
+
+            /* 新增条目右上角加橙色「新增」角标 */
+            if (yhr_poem.isNew) {
+                var yhr_newTag = document.createElement('span');
+                yhr_newTag.className = 'yhr-new-tag';
+                yhr_newTag.textContent = '新增';
+                yhr_pic.appendChild(yhr_newTag);
+            }
+
+            /* 下半部分：标题 + 作者 + 正文 */
+            var yhr_body = document.createElement('div');
+            yhr_body.className = 'yhr-body';
+
+            var yhr_line = document.createElement('div');
+            yhr_line.className = 'yhr-line';
+
+            var yhr_title = document.createElement('h2');
+            yhr_title.textContent = yhr_poem.title || '未命名';
+
+            var yhr_author = document.createElement('p');
+            yhr_author.className = 'yhr-author';
+            yhr_author.textContent = '作者 · ' + (yhr_poem.author || '佚名');
+
+            var yhr_content = document.createElement('p');
+            yhr_content.textContent = yhr_poem.content || '';
+
+            yhr_body.appendChild(yhr_line);
+            yhr_body.appendChild(yhr_title);
+            yhr_body.appendChild(yhr_author);
+            yhr_body.appendChild(yhr_content);
+
+            yhr_card.appendChild(yhr_pic);
+            yhr_card.appendChild(yhr_body);
+            return yhr_card;
+        }
+
+        /**
+         * 函数主要实现功能：把诗词数组渲染成卡片列表
+         * @param {Array} yhr_poems - 要显示的诗词数组
+         * @param {string} [yhr_emptyText] - 数组为空时的提示文案
+         * @returns {void} 无返回值
+         */
+        function yhr_renderPoems(yhr_poems, yhr_emptyText) {
+            var yhr_list = document.getElementById('yhr_poemList');
+            yhr_list.innerHTML = '';
+
+            if (!yhr_poems.length) {
+                var yhr_empty = document.createElement('p');
+                yhr_empty.className = 'yhr-tip';
+                yhr_empty.textContent = yhr_emptyText || '暂时没有诗词数据。';
+                yhr_list.appendChild(yhr_empty);
+                return;
+            }
+
+            for (var yhr_i = 0; yhr_i < yhr_poems.length; yhr_i++) {
+                yhr_list.appendChild(yhr_createCard(yhr_poems[yhr_i], yhr_i));
+            }
+        }
+
+        /**
+         * 函数主要实现功能：按关键字筛选并按标题长度排序，然后重新渲染列表与数量统计
+         * @returns {void} 无返回值
+         */
+        function yhr_applyFilter() {
+            var yhr_keyword = document.getElementById('yhr_searchInput').value.trim();
+            var yhr_list = yhr_allPoems.filter(function (yhr_poem) {
+                var yhr_title = yhr_poem.title || '';
+                var yhr_content = yhr_poem.content || '';
+                return yhr_title.indexOf(yhr_keyword) !== -1 || yhr_content.indexOf(yhr_keyword) !== -1;
+            });
+
+            if (yhr_sortOn) {
+                yhr_list = yhr_list.slice().sort(function (yhr_a, yhr_b) {
+                    var yhr_diff = (yhr_a.title || '').length - (yhr_b.title || '').length;
+                    return yhr_sortDesc ? -yhr_diff : yhr_diff;
+                });
+            }
+
+            yhr_renderPoems(yhr_list, '没有找到匹配的诗词，换个关键字试试。');
+            document.getElementById('yhr_count').textContent = '共 ' + yhr_list.length + ' 首';
+        }
+
+        /**
+         * 函数主要实现功能：统计每位作者的诗词数量
+         * @param {Array} yhr_poems - 诗词数组
+         * @returns {Array} 形如 [{name, count}] 的作者统计数组
+         */
+        function yhr_countAuthors(yhr_poems) {
+            var yhr_map = {};
+            var yhr_result = [];
+
+            yhr_poems.forEach(function (yhr_poem) {
+                var yhr_name = yhr_poem.author || '佚名';
+                yhr_map[yhr_name] = (yhr_map[yhr_name] || 0) + 1;
+            });
+
+            for (var yhr_name in yhr_map) {
+                if (Object.prototype.hasOwnProperty.call(yhr_map, yhr_name)) {
+                    yhr_result.push({ name: yhr_name, count: yhr_map[yhr_name] });
+                }
+            }
+
+            return yhr_result;
+        }
+
+        /**
+         * 函数主要实现功能：把作者统计渲染成橙色标签
+         * @returns {void} 无返回值
+         */
+        function yhr_renderAuthors() {
+            var yhr_box = document.getElementById('yhr_authors');
+            var yhr_authors = yhr_countAuthors(yhr_allPoems);
+            yhr_box.innerHTML = '';
+
+            var yhr_label = document.createElement('span');
+            yhr_label.className = 'yhr-authors-label';
+            yhr_label.textContent = '作者列表';
+            yhr_box.appendChild(yhr_label);
+
+            if (!yhr_authors.length) {
+                var yhr_none = document.createElement('span');
+                yhr_none.className = 'yhr-chip';
+                yhr_none.textContent = '暂无作者数据';
+                yhr_box.appendChild(yhr_none);
+                return;
+            }
+
+            yhr_authors.forEach(function (yhr_author) {
+                var yhr_chip = document.createElement('span');
+                yhr_chip.className = 'yhr-chip';
+                yhr_chip.textContent = yhr_author.name;
+
+                var yhr_count = document.createElement('b');
+                yhr_count.textContent = yhr_author.count + ' 首';
+                yhr_chip.appendChild(yhr_count);
+                yhr_box.appendChild(yhr_chip);
+            });
+        }
+
+        /**
+         * 函数主要实现功能：页面初始化——渲染作者与诗词列表，绑定搜索和排序交互
+         * @returns {void} 无返回值
+         */
+        function yhr_init() {
+            yhr_renderAuthors();
+            yhr_applyFilter();
+
+            /* 输入即筛选：只处理内存数据，不重新请求 */
+            document.getElementById('yhr_searchInput').addEventListener('input', yhr_applyFilter);
+
+            /* 排序按钮：第一次按标题升序，再点一次切降序 */
+            document.getElementById('yhr_sortBtn').addEventListener('click', function () {
+                if (yhr_sortOn) {
+                    yhr_sortDesc = !yhr_sortDesc;
+                } else {
+                    yhr_sortOn = true;
+                    yhr_sortDesc = false;
+                }
+                this.textContent = yhr_sortDesc ? '按标题长度 ↓' : '按标题长度 ↑';
+                yhr_applyFilter();
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', yhr_init);
+    </script>
+</body>
+</html>

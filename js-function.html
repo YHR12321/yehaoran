@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!--
+=========================================================
+ * 文件名称：js-function.html
+ * 作    者：叶浩然
+ * 学    号：24002120407
+ * 建立时间：2026-12-23
+ * 大模型：Trae
+ * 功能名称：js函数 —— 点击「猜猜我是几?」输入数字，与 10 比较给出太小/太大/猜对了的提示
+ * =========================================================
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js函数</title>
+    <style>
+        /* 页面整体：白底，仅左上按钮与右上返回按钮 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 12px 14px;
+            background: #fff;
+            font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", sans-serif;
+        }
+
+        .yhr_top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+
+        /* 右上角返回首页按钮 */
+        #yhr_homeLink {
+            display: inline-block;
+            padding: 7px 16px;
+            border-radius: 8px;
+            background: #2c4fa5;
+            color: #fff;
+            font-size: 0.86rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+            transition: background 0.2s;
+        }
+
+        #yhr_homeLink:hover {
+            background: #24428c;
+        }
+    </style>
+</head>
+<body>
+    <div class="yhr_top">
+        <!-- 浏览器默认样式的按钮，点击后弹出输入框 -->
+        <button id="yhrGuessBtn" type="button">猜猜我是几?</button>
+        <a id="yhr_homeLink" href="index.html">← 返回首页</a>
+    </div>
+
+    <script>
+        /* 需要猜中的目标数字 */
+        var yhr_TARGET = 10;
+
+        /**
+         * 函数主要实现功能：把用户输入的数字与目标数字 10 比较，返回对应的提示语
+         * @param {number} yhr_num - 用户输入的整数
+         * @returns {string} 比 10 小返回「太小了」，比 10 大返回「太大了」，等于 10 返回「猜对了」
+         */
+        function yhr_compare(yhr_num) {
+            if (yhr_num === yhr_TARGET) {
+                return '猜对了';
+            }
+            if (yhr_num < yhr_TARGET) {
+                return '太小了';
+            }
+            return '太大了';
+        }
+
+        /**
+         * 函数主要实现功能：弹出输入框请用户输入数字，校验后与 10 比较并在弹窗中给出提示
+         * @returns {void} 无返回值，结果通过 alert 展示
+         */
+        function yhr_guess() {
+            var yhr_input = prompt('请输入数字：');
+
+            /* 用户点了取消 */
+            if (yhr_input === null) {
+                return;
+            }
+
+            yhr_input = yhr_input.trim();
+
+            /* 空输入 */
+            if (yhr_input === '') {
+                alert('请输入一个数字');
+                return;
+            }
+
+            var yhr_num = Number(yhr_input);
+
+            /* 不是有效数字 */
+            if (!isFinite(yhr_num)) {
+                alert('请输入有效的数字');
+                return;
+            }
+
+            /* 只接受整数比较 */
+            if (!Number.isInteger(yhr_num)) {
+                alert('请输入整数');
+                return;
+            }
+
+            /* 调用比较函数输出提示 */
+            alert(yhr_compare(yhr_num));
+        }
+
+        /* 绑定按钮点击事件 */
+        document.getElementById('yhrGuessBtn').addEventListener('click', yhr_guess);
+    </script>
+</body>
+</html>
